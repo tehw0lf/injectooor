@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   updateLineNumbers();
 
   // Initial update of the icon based on whether a script exists
-  updateIcon(!!script ? "active" : "no-script");
+  updateIcon(activeTab.id, !!script ? "active" : "no-script");
 
   // Focus the textarea input
   editorElement.focus();
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (newScript) {
       injectScript(activeTab.id, url, newScript);
     } else {
-      updateIcon("no-script");
+      updateIcon(activeTab.id, "no-script");
     }
   });
 

@@ -13,7 +13,7 @@ browser.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
     if (script) {
       injectScript(tabId, url, script);
     } else {
-      updateIcon("no-script");
+      updateIcon(tabId, "no-script");
     }
   }
 });
@@ -32,7 +32,7 @@ browser.runtime.onStartup.addListener(async () => {
     if (script) {
       injectScript(tab.id, url, script);
     } else {
-      updateIcon("no-script");
+      updateIcon(tab.id, "no-script");
     }
   }
 });

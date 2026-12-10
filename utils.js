@@ -32,10 +32,10 @@ function createColoredIcon(status, baseIconPath = "icon-19.png") {
   });
 }
 
-// Function to update the extension's icon with dynamic coloring
-async function updateIcon(status) {
+// Function to update the extension's icon for one tab with dynamic coloring
+async function updateIcon(tabId, status) {
   const imageData = await createColoredIcon(status);
-  browser.browserAction.setIcon({ imageData });
+  browser.browserAction.setIcon({ tabId, imageData });
 }
 
 // Function to inject script into a tab
@@ -53,10 +53,10 @@ async function injectScript(tabId, url, script) {
       })();`,
     });
     console.log(`Injected script into ${url}`);
-    updateIcon("active");
+    updateIcon(tabId, "active");
   } catch (e) {
     console.error(`Error injecting script into ${url}: ${e}`);
-    updateIcon("error");
+    updateIcon(tabId, "error");
   }
 }
 

@@ -1,6 +1,6 @@
-import { injectScript, updateIcon } from "./utils.js";
+import { updateIcon } from "./utils.js";
 
-// Handle tab updates
+// Show whether the loaded page has a saved script. content.js injects it.
 browser.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
   if (changeInfo.status === "complete") {
     const url = tab.url;
@@ -9,30 +9,6 @@ browser.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
     }
 
     const result = await browser.storage.local.get(url);
-    const script = result[url] || "";
-    if (script) {
-      injectScript(tabId, url, script);
-    } else {
-      updateIcon(tabId, "no-script");
-    }
-  }
-});
-
-// Handle browser startup
-browser.runtime.onStartup.addListener(async () => {
-  const tabs = await browser.tabs.query({});
-  for (const tab of tabs) {
-    const url = tab.url;
-    if (!url.startsWith("http") && !url.startsWith("https")) {
-      continue; // Ignore special pages like about:newtab
-    }
-
-    const result = await browser.storage.local.get(url);
-    const script = result[url] || "";
-    if (script) {
-      injectScript(tab.id, url, script);
-    } else {
-      updateIcon(tab.id, "no-script");
-    }
+    updateIcon(tabId, result[url] ? "active" : "no-script");
   }
 });

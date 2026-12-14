@@ -35,7 +35,11 @@ function createColoredIcon(status, baseIconPath = "icon-19.png") {
 // Function to update the extension's icon for one tab with dynamic coloring
 async function updateIcon(tabId, status) {
   const imageData = await createColoredIcon(status);
-  browser.browserAction.setIcon({ tabId, imageData });
+  try {
+    await browser.browserAction.setIcon({ tabId, imageData });
+  } catch (e) {
+    console.debug(`Could not set the icon for tab ${tabId}: ${e}`);
+  }
 }
 
 // Function to inject script into a tab

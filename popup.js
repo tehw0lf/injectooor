@@ -42,8 +42,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   updateLineNumbers();
 
   // Without a stored script the icon is "no-script". With one, the icon is
-  // left alone: it reflects the last page load or injection (possibly "error"),
-  // which the popup cannot read, so setting "active" here could hide a failure.
+  // left alone: it is whatever the last http(s) page load, injection or popup
+  // opening set (possibly "error"), which the popup cannot read, so setting
+  // "active" here could hide a failure. On non-http(s) pages nothing sets it on
+  // load, so the tab keeps its previous icon.
   if (!script) {
     updateIcon(activeTab.id, "no-script");
   }

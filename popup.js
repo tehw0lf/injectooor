@@ -41,8 +41,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Initial update of line numbers
   updateLineNumbers();
 
-  // Initial update of the icon based on whether a script exists
-  updateIcon(activeTab.id, !!script ? "active" : "no-script");
+  // Without a stored script the icon is "no-script". With one, the icon is
+  // left alone: it reflects the last page load or injection (possibly "error"),
+  // which the popup cannot read, so setting "active" here could hide a failure.
+  if (!script) {
+    updateIcon(activeTab.id, "no-script");
+  }
 
   // Focus the textarea input
   editorElement.focus();

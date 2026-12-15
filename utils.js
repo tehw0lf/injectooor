@@ -1,6 +1,6 @@
 // Function to create a dynamically colored icon
 function createColoredIcon(status, baseIconPath = "icon-19.png") {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const icon = new Image();
     icon.src = browser.runtime.getURL(baseIconPath);
     const canvas = document.createElement("canvas");
@@ -29,16 +29,19 @@ function createColoredIcon(status, baseIconPath = "icon-19.png") {
       const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
       resolve(imageData);
     };
+    icon.onerror = () => {
+      reject(new Error(`Could not load the base icon ${baseIconPath}`));
+    };
   });
 }
 
 // Function to update the extension's icon for one tab with dynamic coloring
 async function updateIcon(tabId, status) {
-  const imageData = await createColoredIcon(status);
   try {
+    const imageData = await createColoredIcon(status);
     await browser.browserAction.setIcon({ tabId, imageData });
   } catch (e) {
-    console.debug(`Could not set the icon for tab ${tabId}: ${e}`);
+    console.debug(`Could not update the icon for tab ${tabId}: ${e}`);
   }
 }
 

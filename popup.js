@@ -44,8 +44,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Without a stored script the icon is "no-script". With one, the icon is
   // left alone: it is whatever the content script's report after the page load,
   // an injection or popup opening set (possibly "error"), which the popup cannot
-  // read, so setting "active" here could hide a failure. The content script runs
-  // on every page matched by <all_urls>, also non-http(s) ones such as file:.
+  // read, so setting "active" here could hide a failure. The content script
+  // reports only on pages where it runs, so elsewhere the tab keeps its icon.
   if (!script) {
     updateIcon(activeTab.id, "no-script");
   }
